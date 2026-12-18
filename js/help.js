@@ -1,5 +1,34 @@
 // Help text, shown in the app (Help button) and written to HELP.md by tools/build-help.mjs.
 // Plain data only, so it works offline and in Node.
+// The very top of Help: what the app is, why it's good, the main features in order of importance (Muz).
+export const HELP_INTRO = {
+  what: 'Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press the pedal, play: the pages turn themselves, all the way through the set, with no internet needed.',
+  thumbs: [
+    { src: 'help/t-library.jpg', cap: 'Library', sec: 'Library' },
+    { src: 'help/t-setlists.jpg', cap: 'Setlists', sec: 'Setlists' },
+    { src: 'help/t-play.jpg', cap: 'Play', sec: 'Play' },
+    { src: 'help/t-youtube.jpg', cap: 'YouTube', sec: 'YouTube video for a song' },
+    { src: 'help/t-editsong.jpg', cap: 'Edit Song', sec: 'Edit Song' },
+  ],
+  why: [
+    'Hands free on stage: the BlueTurn pedal turns pages and goes straight into the next song.',
+    'Never let down by Wi-Fi: songs, notes and sets live on your device.',
+    'Your notes, never in the way: banners sit above the music, and Pencil notes stay put.',
+    'Practise smarter: play any set as YouTube videos, slow them down and jump back.',
+    'Ready in minutes: pull songs straight from The Pints, which is never changed.',
+  ],
+  features: [
+    'Play mode: full screen, pedal, tap or swipe page turns, next-song warnings.',
+    'Setlists and gigs: drag songs into sets; each gig has its own sets and Run Sheet.',
+    'Import from The Pints: search, convert to PDF, add to your Library.',
+    'Edit Song: stage-note banner, Apple Pencil drawing and text boxes.',
+    'Change key: chords transposed right on the sheet.',
+    'YouTube for every song: start marks, speed, skip back, auto-next, Sheets or YouTube play.',
+    'Run Sheet: the gig’s running order in a floating window.',
+    'Backup to your Google Drive, and share setups with the band.',
+  ],
+};
+
 export const HELP = [
   { title: 'Install and open', items: [
     'Pictures in this Help show the real screens. Pink numbered boxes mark the buttons, and the list under each picture says what each number does.',

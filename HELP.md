@@ -2,6 +2,29 @@
 
 The same help is in the app: tap **Help** at the bottom right.
 
+Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press the pedal, play: the pages turn themselves, all the way through the set, with no internet needed.
+
+<img src="help/t-library.jpg" alt="Library" width="140"> <img src="help/t-setlists.jpg" alt="Setlists" width="140"> <img src="help/t-play.jpg" alt="Play" width="140"> <img src="help/t-youtube.jpg" alt="YouTube" width="140"> <img src="help/t-editsong.jpg" alt="Edit Song" width="140">
+
+### Why you’ll like it
+
+- Hands free on stage: the BlueTurn pedal turns pages and goes straight into the next song.
+- Never let down by Wi-Fi: songs, notes and sets live on your device.
+- Your notes, never in the way: banners sit above the music, and Pencil notes stay put.
+- Practise smarter: play any set as YouTube videos, slow them down and jump back.
+- Ready in minutes: pull songs straight from The Pints, which is never changed.
+
+### Main features
+
+1. Play mode: full screen, pedal, tap or swipe page turns, next-song warnings.
+2. Setlists and gigs: drag songs into sets; each gig has its own sets and Run Sheet.
+3. Import from The Pints: search, convert to PDF, add to your Library.
+4. Edit Song: stage-note banner, Apple Pencil drawing and text boxes.
+5. Change key: chords transposed right on the sheet.
+6. YouTube for every song: start marks, speed, skip back, auto-next, Sheets or YouTube play.
+7. Run Sheet: the gig’s running order in a floating window.
+8. Backup to your Google Drive, and share setups with the band.
+
 ## Install and open
 
 1. Pictures in this Help show the real screens. Pink numbered boxes mark the buttons, and the list under each picture says what each number does.

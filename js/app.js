@@ -17,7 +17,7 @@ import * as drive from './drive.js';
 import { makeBackup, restoreBackup, saveFile, shareInfo, makeShare, readShare, importShare } from './backup.js';
 import { exportAnnotatedPdf } from './export.js';
 import { clearRenderCache, forgetDoc } from './pdfrender.js';
-import { HELP } from './help.js';
+import { HELP, HELP_INTRO } from './help.js';
 import { HELP_SHOTS } from './helpshots.js';
 
 export const APP_VERSION = '1.35.1';
@@ -777,7 +777,15 @@ function renderHelp() {
     const id = 'help-' + k;
     jump.append(h('button', { class: 'btn small', onclick: () => document.getElementById(id).scrollIntoView({ block: 'start' }) }, sec.title));
   });
-  v.append(jump);
+  const I = HELP_INTRO, secId = t => 'help-' + HELP.findIndex(x => x.title === t);
+  v.append(h('div', { class: 'card help-intro' },
+    h('p', { class: 'hi-what' }, I.what),
+    h('div', { class: 'hi-thumbs' }, ...I.thumbs.map(t => h('button', { class: 'hi-thumb', onclick: () => { const el = document.getElementById(secId(t.sec)); if (el) el.scrollIntoView({ block: 'start' }); } },
+      h('img', { src: t.src, alt: t.cap, loading: 'lazy' }), h('span', null, t.cap)))),
+    h('h2', null, 'Why you’ll like it'),
+    h('ul', { class: 'hi-why' }, ...I.why.map(t => h('li', null, t))),
+    h('h2', null, 'Main features'),
+    h('ol', { class: 'help-list hi-feat' }, ...I.features.map(t => h('li', null, t)))), jump);
   HELP.forEach((sec, k) => v.append(h('div', { class: 'card', id: 'help-' + k }, h('h2', null, sec.title),
     ...(HELP_SHOTS[sec.title] || []).map(sh => h('figure', { class: 'help-shot' },
       h('img', { src: sh.src, alt: sh.alt, loading: 'lazy' }),
