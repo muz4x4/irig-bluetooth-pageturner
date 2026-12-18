@@ -77,6 +77,17 @@ button { cursor: pointer; }
 .btn.small { min-height: 36px; padding: 0 12px; font-size: 14px; }
 .btn.icon { padding: 0; width: 44px; }
 .btn svg { width: 18px; height: 18px; flex: none; }
+/* Backup traffic light (green backed up, yellow some changes, red back up soon) */
+#backupBtn { position: relative; }
+#backupBtn .bk-dot { position: absolute; top: -5px; right: -5px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--bg); background: #777; }
+#backupBtn.bk-green { border-color: rgba(76,195,138,.7); } #backupBtn.bk-green .bk-dot { background: #4cc38a; }
+#backupBtn.bk-yellow { border-color: rgba(245,200,35,.8); } #backupBtn.bk-yellow .bk-dot { background: #f5c823; }
+#backupBtn.bk-red { border-color: #f06a6a; background: rgba(240,106,106,.16); color: #ffb3b3; } #backupBtn.bk-red .bk-dot { background: #f06a6a; animation: bk-pulse 1.6s ease-in-out infinite; }
+@keyframes bk-pulse { 50% { box-shadow: 0 0 0 5px rgba(240,106,106,.35); } }
+.bk-warn { background: rgba(245,200,35,.14); border: 1px solid #f5c823; color: #ffe08a; border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: 14px; line-height: 1.4; }
+.bk-status { font-weight: 700; padding-left: 22px; position: relative; }
+.bk-status::before { content: ''; position: absolute; left: 0; top: .2em; width: 14px; height: 14px; border-radius: 50%; background: #777; }
+.bk-status.bk-green::before { background: #4cc38a; } .bk-status.bk-yellow::before { background: #f5c823; } .bk-status.bk-red::before { background: #f06a6a; }
 .pedal-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #666; transition: background .15s; }
 .pedal-pill.seen .dot { background: var(--green); }
 .pedal-pill.flash .dot { background: var(--amber); box-shadow: 0 0 10px var(--amber); }

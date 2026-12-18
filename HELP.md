@@ -23,7 +23,7 @@ Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press 
 5. Change key: chords transposed right on the sheet.
 6. YouTube for every song: start marks, speed, skip back, auto-next, Sheets or YouTube play.
 7. Run Sheet: the gig’s running order in a floating window.
-8. Backup to your Google Drive, and share setups with the band.
+8. Backup to your Google Drive with a traffic light that tells you when it’s due, and share setups with the band.
 
 ## Install and open
 
@@ -242,14 +242,17 @@ Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press 
 4. Share chosen gigs with the band
 5. Import a band share (adds, never wipes)
 
-1. Cloud button at the top: asks “Back up to your Drive now?” (so a stray tap never starts one), then backs up to your own Google Drive › Muz Page Turner. That covers every PDF, all notes, setlists and pedal keys, plus each song as a PDF with the notes drawn in. The 10 newest backups are kept.
-2. A backup only ever starts when you tap for it. If Google asks you to sign in again first, you come back to a “Back up now” button rather than the backup starting on its own.
-3. Settings › “Save backup file to this iPad”: the same backup as a file in the Files app, no Google needed.
-4. To restore (for example on a new iPad): Settings › “Restore from my Drive” or “Restore from backup file”. This replaces everything on that iPad.
-5. Share with band: Settings › “Share with band…”. Tick the gigs to send (Practice gigs start unticked). The file holds only those gigs, their sets, the songs in them (PDF, banner, key, YouTube link, drawings) and their Run Sheets. YouTube-only songs are left out unless you tick “Include YouTube-only songs”. Tick “Leave out my drawings and text boxes” to keep those private. Send the file by AirDrop, Messages or email.
-6. Bandmates: install the app, then Settings › “Import shared setup” and pick the file. It adds or updates those gigs and songs and keeps everything of their own (songs, sets, practice gigs). Your “Basic Set” sets go into their Basic Set. A song they already got from The Pints is updated, not doubled. Importing a newer file updates the sets; sets you deleted are removed from their copy.
-7. A full backup file is for your own iPads only: “Restore from backup file” replaces everything. A share file can’t be used with Restore, and a full backup can’t be used with Import shared setup.
-8. Bandmates can also import from The Pints themselves (they have their own access). Their Google account must first be added to the app’s Google test users list; ask Muz.
+1. Where backups go: your own Google Drive › Muz Page Turner › Backups (one file per backup, named with the date and time; the 10 newest are kept and older ones go to the Drive bin). The PDFs with your notes drawn in go to Muz Page Turner › Edited PDFs, one per song, updated each time. A backup that stops part way never leaves a broken file: Drive only saves the backup file once all of it has arrived. If it stops while making the PDFs with notes, your songs, notes and sets are already safe and the app tells you so.
+2. Keep the app open with the screen on while it backs up, until it says “Backed up”. iPad and iPhone pause the app as soon as you switch away, close it or lock the screen, and the backup stops. The app keeps the screen awake while it works, and if a backup is stopped it tells you and offers “Back up now”. Big libraries are uploaded in the way Google recommends for large files.
+3. Traffic light on the cloud button: a green dot means everything is backed up. Yellow means you have changed some things since the last backup. Red (the button turns red and the dot pulses) means back up soon: you have never backed up, or there are 15 or more changes, 3 or more new or replaced song PDFs, or changes waiting for a week or more. Hold your finger over it (or tap it) to see e.g. “Last backup 2 days ago. 4 changes since.” The same line shows in Settings › Backup. Restoring a backup sets it back to green.
+4. Cloud button at the top: asks “Back up to your Drive now?” (so a stray tap never starts one), then backs up to your own Google Drive › Muz Page Turner. That covers every PDF, all notes, setlists and pedal keys, plus each song as a PDF with the notes drawn in. The 10 newest backups are kept.
+5. A backup only ever starts when you tap for it. If Google asks you to sign in again first, you come back to a “Back up now” button rather than the backup starting on its own.
+6. Settings › “Save backup file to this iPad”: the same backup as a file in the Files app, no Google needed.
+7. To restore (for example on a new iPad): Settings › “Restore from my Drive” or “Restore from backup file”. This replaces everything on that iPad.
+8. Share with band: Settings › “Share with band…”. Tick the gigs to send (Practice gigs start unticked). The file holds only those gigs, their sets, the songs in them (PDF, banner, key, YouTube link, drawings) and their Run Sheets. YouTube-only songs are left out unless you tick “Include YouTube-only songs”. Tick “Leave out my drawings and text boxes” to keep those private. Send the file by AirDrop, Messages or email.
+9. Bandmates: install the app, then Settings › “Import shared setup” and pick the file. It adds or updates those gigs and songs and keeps everything of their own (songs, sets, practice gigs). Your “Basic Set” sets go into their Basic Set. A song they already got from The Pints is updated, not doubled. Importing a newer file updates the sets; sets you deleted are removed from their copy.
+10. A full backup file is for your own iPads only: “Restore from backup file” replaces everything. A share file can’t be used with Restore, and a full backup can’t be used with Import shared setup.
+11. Bandmates can also import from The Pints themselves (they have their own access). Their Google account must first be added to the app’s Google test users list; ask Muz.
 
 ## Updates
 
