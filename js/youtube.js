@@ -193,15 +193,12 @@ function markControls(getP, after) {
   return { startBtn, zeroBtn, setBtn, mark, show, closeFine };
 }
 const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-// The 5 button groups shared by both players (see ytlayout.js). b holds the elements.
-const LAYOUT_DEFAULTS = size => {
-  const g = { A: { x: 0, y: 0, w: 5, h: 4 }, B: { x: 5, y: 0, w: 7, h: 2 }, C: { x: 5, y: 2, w: 7, h: 2 }, D: { x: 0, y: 4, w: 6, h: 2 }, E: { x: 6, y: 4, w: 6, h: 2 } };
-  return { p: { size: size.p, groups: g }, l: { size: size.l, groups: JSON.parse(JSON.stringify(g)) } };
-};
+// The 6 button groups shared by both players (see ytlayout.js). b holds the elements.
 function playerGroups(b) {
   const I = (id, el, big) => ({ id, el, big });
   return [
-    { id: 'A', name: 'Play ±10 s', items: [I('play', b.play, true), I('back10', b.back10), I('fwd10', b.fwd10), I('time', b.time)] },
+    { id: 'A', name: 'Play ±10 s', items: [I('play', b.play, true), I('back10', b.back10), I('fwd10', b.fwd10)] },
+    { id: 'T', name: 'Time', items: [I('time', b.time)] },
     { id: 'B', name: 'Songs', items: [I('prev', b.prev), ...(b.navPos ? [I('navpos', b.navPos)] : []), I('next', b.next), I('auto', b.auto)] },
     { id: 'C', name: 'Small steps', items: b.backs.map(x => I('b' + x.dataset.n, x)) },
     { id: 'D', name: 'Start', items: [I('set', b.MK.setBtn), I('start', b.MK.startBtn), I('zero', b.MK.zeroBtn), I('mark', b.MK.mark)] },
@@ -266,7 +263,7 @@ export function openVideo(song, list) {
   const prevBtn = h('button', { class: 'btn yt-skip', 'aria-label': 'Previous song', onclick: () => skip(-1) }, '⏮ Previous');
   const nextBtn = h('button', { class: 'btn yt-skip', 'aria-label': 'Next song', onclick: () => skip(1) }, 'Next ⏭');
   const autoBtn = h('button', { class: 'btn small pv-auto', onclick: () => { localStorage.setItem(AUTO_KEY, autoNextOn() ? '0' : '1'); showNav(); } });
-  const LY = controlLayout({ key: 'float', defaults: LAYOUT_DEFAULTS({ p: 0.5, l: 0.5 }), groups: playerGroups({
+  const LY = controlLayout({ key: 'float', sizes: { p: 0.5, l: 0.5 }, groups: playerGroups({
     play: playBtn, back10, fwd10, time: timeEl, prev: prevBtn, navPos, next: nextBtn, auto: autoBtn, backs, MK,
     slower: h('button', { class: 'btn yt-back', 'aria-label': 'Slower', onclick: step(-0.05) }, '−'), rate: rateEl,
     faster: h('button', { class: 'btn yt-back', 'aria-label': 'Faster', onclick: step(0.05) }, '+'), rateBtns, ads: adsBtn }) });
@@ -636,7 +633,7 @@ export function videoPanel({ onEnded, onPrev, onNext }) {
   const autoBtn = h('button', { class: 'btn small pv-auto', onclick: () => { localStorage.setItem(AUTO_KEY, autoNextOn() ? '0' : '1'); showAuto(); } });
   const showAuto = () => { autoBtn.textContent = autoNextOn() ? 'Auto-next: on' : 'Auto-next: off'; autoBtn.classList.toggle('on', autoNextOn()); };
   showAuto();
-  const LY = controlLayout({ key: 'panel', defaults: LAYOUT_DEFAULTS({ p: 0.42, l: 0.5 }), groups: playerGroups({
+  const LY = controlLayout({ key: 'panel', sizes: { p: 0.42, l: 0.5 }, groups: playerGroups({
     play: playBtn, back10, fwd10, time: timeEl,
     prev: h('button', { class: 'btn yt-skip pv-prev', 'aria-label': 'Previous song', onclick: () => onPrev() }, '⏮ Previous'),
     next: h('button', { class: 'btn yt-skip pv-next', 'aria-label': 'Next song', onclick: () => onNext() }, 'Next ⏭'),
