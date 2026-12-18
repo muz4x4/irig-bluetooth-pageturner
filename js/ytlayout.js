@@ -141,6 +141,8 @@ export function controlLayout({ key, groups, sizes, tree = DEFAULT_TREE, fractio
   }
 
   // ---------- fitting buttons into a group ----------
+  // labels that change while playing: size for their longest text
+  const MINCH = { time: 11, play: 5, auto: 14 };
   // Grow: pick the column count that gives the most comfortable button shape, then scale the text.
   function fit(x) {
     const s = L.groups[x.g.id];
@@ -163,10 +165,15 @@ export function controlLayout({ key, groups, sizes, tree = DEFAULT_TREE, fractio
       const wide = it.big && best.r < 2;
       if (it.big) { if (best.r >= 2) it.el.style.gridRow = 'span 2'; else it.el.style.gridColumn = 'span 2'; }
       // never bigger than the text can take across its cell
-      const chars = Math.max(it.id === 'time' ? 11 : 2, (it.el.textContent || '').trim().length);
-      const byWidth = (best.cw * (wide ? 2 : 1) - 14) / (chars * 0.6);
+      const chars = Math.max(MINCH[it.id] || 2, (it.el.textContent || '').trim().length);
+      const byWidth = (best.cw * (wide ? 2 : 1) - 14) / (chars * (it.id === 'time' ? 0.7 : 0.6));
       const want = it.big ? Math.min(fs * 1.5, 44) : (it.id === 'time' ? Math.min(fs * 1.3, 40) : fs);
-      it.el.style.fontSize = Math.max(10, Math.round(Math.min(want, byWidth))) + 'px';
+      it.el.style.fontSize = Math.max(it.id === 'time' ? 8 : 10, Math.round(Math.min(want, byWidth))) + 'px';
+    });
+    // small windows: shrink any text that still does not fit its button
+    items.forEach(it => {
+      let f = parseFloat(it.el.style.fontSize);
+      while (f > 7 && (it.el.scrollWidth > it.el.clientWidth + 1 || it.el.scrollHeight > it.el.clientHeight + 1)) it.el.style.fontSize = --f + 'px';
     });
   }
   function fitAll() { for (const id in G) if (!G[id].box.hidden) fit(G[id]); }
