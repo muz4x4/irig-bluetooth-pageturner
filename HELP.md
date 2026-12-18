@@ -4,11 +4,12 @@ The same help is in the app: tap **Help** at the bottom right.
 
 ## Install and open
 
-1. Open https://muz4x4.github.io/irig-bluetooth-pageturner/ in Safari, tap Share, then “Add to Home Screen”.
-2. Always open the app from the Home Screen icon. Songs added in a Safari tab are stored separately and won’t appear in the icon app.
-3. Once installed it works with no internet. Songs, notes and setlists live on this iPad.
-4. iPhone: install the same way. The top bar is compact there: the Update button shows just the version (for example “v1.29.0”) and Run Sheet shows as an icon. In the Library each song is one compact row: the name and its details on the left, YouTube, Edit Song and ⋯ on the right. Rename is in the ⋯ menu. “+ Add songs” opens big tiles for Files, The Pints and YouTube. Filter chips sit in one row; swipe it sideways. In Setlists song names wrap onto two lines and set tiles go 3 to a row. In Play for YouTube songs, ⏮ Prev, Play and Next ⏭ share one row. Turned sideways, the top bar and tab bar get slimmer and the page scrolls. The iPad layout is unchanged. In Play the bar shows Exit, the song and Buttons (Tap zones is hidden), and the YouTube controls are smaller so more of the song list shows; drag the amber bar to give the list more room. Each device keeps its own songs.
-5. Copy everything from iPad to iPhone: on the iPad, Settings › “Save backup file to this iPad”, AirDrop the file to the iPhone, then in the iPhone’s Home Screen app Settings › “Restore from backup file”. Or back up to Drive on the iPad and use “Restore from my Drive” on the iPhone. Restore replaces everything on the iPhone.
+1. Pictures in this Help show the real screens. Pink numbered boxes mark the buttons, and the list under each picture says what each number does.
+2. Open https://muz4x4.github.io/irig-bluetooth-pageturner/ in Safari, tap Share, then “Add to Home Screen”.
+3. Always open the app from the Home Screen icon. Songs added in a Safari tab are stored separately and won’t appear in the icon app.
+4. Once installed it works with no internet. Songs, notes and setlists live on this iPad.
+5. iPhone: install the same way. The top bar is compact there: the Update button shows just the version (for example “v1.29.0”) and Run Sheet shows as an icon. In the Library each song is one compact row: the name and its details on the left, YouTube, Edit Song and ⋯ on the right. Rename is in the ⋯ menu. “+ Add songs” opens big tiles for Files, The Pints and YouTube. Filter chips sit in one row; swipe it sideways. In Setlists song names wrap onto two lines and set tiles go 3 to a row. In Play for YouTube songs, ⏮ Prev, Play and Next ⏭ share one row. Turned sideways, the top bar and tab bar get slimmer and the page scrolls. The iPad layout is unchanged. In Play the bar shows Exit, the song and Buttons (Tap zones is hidden), and the YouTube controls are smaller so more of the song list shows; drag the amber bar to give the list more room. Each device keeps its own songs.
+6. Copy everything from iPad to iPhone: on the iPad, Settings › “Save backup file to this iPad”, AirDrop the file to the iPhone, then in the iPhone’s Home Screen app Settings › “Restore from backup file”. Or back up to Drive on the iPad and use “Restore from my Drive” on the iPhone. Restore replaces everything on the iPhone.
 
 ## Connect your BlueTurn pedal
 
@@ -29,6 +30,24 @@ The same help is in the app: tap **Help** at the bottom right.
 
 ## Library
 
+![Library screen](help/library.jpg)
+
+1. Update: get the newest version of the app
+2. Pedal: green when the BlueTurn is working
+3. Run Sheet for the gig
+4. Back up to your Google Drive
+5. Play: pick a set and play
+6. Search your songs
+7. Add songs: PDFs from Files, from The Pints, or YouTube links
+8. Select several songs (to delete them)
+9. Filter: All, Sheets, YouTube only and more
+10. Drag to change the name column width
+11. Tap a song name to play it
+12. YouTube: open the song’s video (+ YouTube adds a link)
+13. Edit Song: banner, drawing, text and key
+14. ⋯ More: rename, delete and more
+15. A–Z: jump down the list
+
 1. Tap a song to play it (practice).
 2. Tap the pencil to rename a song. The list is always A–Z.
 3. Search: type part of a name in the search box. The ✕ in the box clears it. Search boxes in Setlists and Import have the ✕ too.
@@ -42,6 +61,17 @@ The same help is in the app: tap **Help** at the bottom right.
 
 ## Setlists
 
+![Setlists screen](help/setlists.jpg)
+
+1. Change gig (each gig has its own sets)
+2. Set tiles: tap one to open it; All sets… lists every set
+3. Play the set from the top
+4. Select… to move, copy or remove several songs
+5. Drag the dots to reorder
+6. ⇄ Move or copy this song to another set
+7. + Add YouTube links straight into this set
+8. + adds a library song to the set (or drag it across)
+
 1. Picking a set: the row of big tiles at the top shows your 5 most-used sets in this gig (the open one has a thick amber outline), each with its song count and a red ▶ tag if it has YouTube songs. The blue “All sets…” tile opens every set in the gig as tiles, with a search box (✕ clears it) and sorting by A–Z, Newest or Most used. Tap any tile to open that set. The Play button uses the same tiles.
 2. New set: “All sets…” › “+ New set”, then tap the name box to change it.
 3. Add songs with + in the library list, or drag them in by the dots.
@@ -54,6 +84,15 @@ The same help is in the app: tap **Help** at the bottom right.
 10. Combine two sets: open the set whose songs you want to add, tap “Merge into…”, then tap the set to add them to (in this gig or another). The songs go on the end, in order; songs already in that set are skipped. “Delete … after merging” is ticked, so the first set goes away; untick it to keep both. Changed your mind? Tap Undo on the message at the bottom (about 20 seconds) and both sets go back exactly as they were.
 
 ## Play
+
+![Play screen with sheet music](help/play.jpg)
+
+1. Exit Play
+2. Tap the title to jump to another song
+3. Open this song’s YouTube video
+4. Tap zones: shows where to tap the page
+5. Show or hide the Back / Next buttons
+6. Banner: your stage note above page 1
 
 1. Pedal: right = next, left = back. At the end of a song, next goes to the next song.
 2. No pedal? Tap the right two-thirds of the screen (or swipe left) for next, the left third (or swipe right) for back, or use the Back / Next buttons.
@@ -82,6 +121,26 @@ The same help is in the app: tap **Help** at the bottom right.
 7. The Run Sheet and its writing are included in every backup.
 
 ## YouTube video for a song
+
+![YouTube player buttons](help/youtube.jpg)
+
+1. Song: place in the set, and the title
+2. Big Play / Pause, and jump 10 s forward or back
+3. Time: where you are in the video
+4. Previous / Next song (grey when there is none)
+5. Auto-next on or off
+6. Small steps back: 1, 2, 3 or 5 seconds
+7. Start mark: Start, Set start, 0:00, and Fine-tune with its ✕
+8. Speed: − and + steps, or tap a speed
+9. Drag the bar to make the buttons bigger or smaller
+10. ⚙ Arrange the panels
+
+![Arranging the YouTube buttons](help/arrange.jpg)
+
+1. Drag a blue border to resize panels
+2. Grow / Spread: how the buttons fill the panel
+3. ✕ hides a panel
+4. Arrange window: show hidden panels, Reset, Cancel or Save
 
 1. Each song can have one YouTube link. A song without one shows a dashed “+ YouTube” button (Library or a setlist): tap it, and in YouTube tap Share › Copy link, then paste it. With a link the button turns red and says “YouTube”.
 2. With a link set, the button opens the video in a floating window and starts it playing. iPad rule: the very first video after opening the app may need one tap on Play. After that the player is kept ready (Close just hides and pauses it), so every YouTube button you tap starts playing straight away. Move it by the title bar and resize it by the amber corner, like the Run Sheet.
@@ -121,6 +180,17 @@ The same help is in the app: tap **Help** at the bottom right.
 
 ## Edit Song
 
+![Edit Song tools](help/editsong.jpg)
+
+1. Done: save and close
+2. Draw (Apple Pencil or finger)
+3. Text: tap the page to add a text box
+4. Erase drawings
+5. Finger draw on or off (Pencil always draws)
+6. Banner: the stage note above page 1
+7. Key: set the key and transpose chords
+8. Hide the tools
+
 1. Library › Edit Song opens the song full screen. In landscape the tools fill a panel on the right (about a quarter of the screen) and the options for Draw, Text or Erase, the Banner and the Key are all on show there (tap Banner or Key to fold its section away). In portrait the tools are one row across the top; tap Draw, Text or Erase again to see its options. “Hide” tucks the tools away; “Tools” brings them back.
 2. One finger moves the page. Two fingers zoom. The Apple Pencil draws (or erases). Turn on “Finger draw” (it lights up amber and says on) to draw with a finger too.
 3. “Fit width” makes the music as big as the screen width (the default in landscape); “Whole page” shows the full page.
@@ -139,6 +209,14 @@ The same help is in the app: tap **Help** at the bottom right.
 5. While the pedal is connected, iPadOS may hide the on-screen keyboard. Tap the keyboard button at the bottom right of the screen to type.
 
 ## Backup and restore
+
+![Backup and sharing in Settings](help/settings.jpg)
+
+1. Back up to your own Google Drive
+2. Restore from a Drive backup
+3. Backup file on this iPad (no internet needed)
+4. Share chosen gigs with the band
+5. Import a band share (adds, never wipes)
 
 1. Cloud button at the top: asks “Back up to your Drive now?” (so a stray tap never starts one), then backs up to your own Google Drive › Muz Page Turner. That covers every PDF, all notes, setlists and pedal keys, plus each song as a PDF with the notes drawn in. The 10 newest backups are kept.
 2. A backup only ever starts when you tap for it. If Google asks you to sign in again first, you come back to a “Back up now” button rather than the backup starting on its own.

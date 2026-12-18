@@ -2,6 +2,7 @@
 // Plain data only, so it works offline and in Node.
 export const HELP = [
   { title: 'Install and open', items: [
+    'Pictures in this Help show the real screens. Pink numbered boxes mark the buttons, and the list under each picture says what each number does.',
     'Open https://muz4x4.github.io/irig-bluetooth-pageturner/ in Safari, tap Share, then “Add to Home Screen”.',
     'Always open the app from the Home Screen icon. Songs added in a Safari tab are stored separately and won’t appear in the icon app.',
     'Once installed it works with no internet. Songs, notes and setlists live on this iPad.',
