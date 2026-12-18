@@ -790,3 +790,6 @@ textarea.yt-links { flex: 1; min-height: 84px; resize: vertical; font-size: 16px
 .ytl-in > .yt-fine .yt-mark-t { font-size: .8em; }
 .ytl-in > .btn.yt-mark-x { padding: 0 !important; width: auto; height: auto; border-radius: 11px; color: var(--red); font-size: 1.2em; }
 .zones-btn[hidden], .play-bar .btn[hidden] { display: none !important; }
+.ytl-in > .yt-play { flex-direction: column; gap: .1em; }
+.yt-play .yt-g-play, .yt-play .yt-g-pause { width: 1.15em; height: 1.15em; }
+.yt-play .yt-play-w { font-size: .62em; }
