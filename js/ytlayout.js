@@ -38,7 +38,9 @@ export function controlLayout({ key, groups, sizes, tree = DEFAULT_TREE, fractio
         for (const k in d.fr) if (s.fr && Array.isArray(s.fr[k]) && s.fr[k].length === d.fr[k].length) d.fr[k] = s.fr[k];
         for (const g of groups) {
           const v = s.groups && s.groups[g.id]; if (!v) continue;
-          const ids = g.items.map(i => i.id), ord = (v.order || []).filter(x => ids.includes(x));
+          const ids = g.items.map(i => i.id); let ord = (v.order || []).filter(x => ids.includes(x));
+          // an untouched old default order moves to the new default
+          if (g.was && ord.filter(x => g.was.includes(x)).join() === g.was.filter(x => ids.includes(x)).join()) ord = [];
           Object.assign(d.groups[g.id], { hidden: !!v.hidden, mode: v.mode === 'spread' ? 'spread' : 'grow', order: [...ord, ...ids.filter(x => !ord.includes(x))] });
         }
       }

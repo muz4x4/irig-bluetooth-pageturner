@@ -197,11 +197,11 @@ const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60
 function playerGroups(b) {
   const I = (id, el, big) => ({ id, el, big });
   return [
-    { id: 'A', name: 'Play ±10 s', items: [I('play', b.play, true), I('back10', b.back10), I('fwd10', b.fwd10)] },
+    { id: 'A', name: 'Play ±10 s', items: [I('play', b.play, true), I('fwd10', b.fwd10), I('back10', b.back10)], was: ['play', 'back10', 'fwd10'] },
     { id: 'T', name: 'Time', items: [I('time', b.time)] },
     { id: 'B', name: 'Songs', items: [I('prev', b.prev), ...(b.navPos ? [I('navpos', b.navPos)] : []), I('next', b.next), I('auto', b.auto)] },
     { id: 'C', name: 'Small steps', items: b.backs.map(x => I('b' + x.dataset.n, x)) },
-    { id: 'D', name: 'Start', items: [I('set', b.MK.setBtn), I('start', b.MK.startBtn), I('zero', b.MK.zeroBtn), I('mark', b.MK.mark)] },
+    { id: 'D', name: 'Start', items: [I('start', b.MK.startBtn), I('set', b.MK.setBtn), I('zero', b.MK.zeroBtn), I('mark', b.MK.mark)], was: ['set', 'start', 'zero', 'mark'] },
     { id: 'E', name: 'Speed', items: [I('slower', b.slower), I('rate', b.rate), I('faster', b.faster), ...b.rateBtns.map((x, k) => I('r' + k, x)), ...(b.ads ? [I('ads', b.ads)] : [])] },
   ];
 }
