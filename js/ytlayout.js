@@ -148,7 +148,7 @@ export function controlLayout({ key, groups, sizes, tree = DEFAULT_TREE, fractio
   // labels that change while playing: size for their longest text
   const MINCH = { time: 11, play: 5, auto: 8, title: 12 };
   // fixed layouts: text width to plan for (two-line buttons), and text height as a share of the cell
-  const CHARS = { fine: 10, auto: 5, clear: 2 };
+  const CHARS = { fine: 11, auto: 5, clear: 2 };
   const TALL = { pos: 0.55, title: 0.55, fine: 0.3, auto: 0.36 };
   // Grow: pick the column count that gives the most comfortable button shape, then scale the text.
   function fit(x) {
