@@ -167,7 +167,7 @@ export function controlLayout({ key, groups, sizes, tree = DEFAULT_TREE, fractio
       const wide = it.big && best.r < 2;
       if (it.big) { if (best.r >= 2) it.el.style.gridRow = 'span 2'; else it.el.style.gridColumn = 'span 2'; }
       // never bigger than the text can take across its cell
-      const chars = Math.max(MINCH[it.id] || 2, (it.el.textContent || '').trim().length);
+      const chars = Math.max(MINCH[it.id] || 2, (it.el.textContent || '').trim().length + (it.el.querySelector('.yt-g') ? 2 : 0));
       const byWidth = (best.cw * (wide ? 2 : 1) - 14) / (chars * (it.id === 'time' ? 0.7 : 0.6));
       const want = it.big ? Math.min(fs * 1.5, 44) : (it.id === 'time' ? Math.min(fs * 1.3, 40) : fs);
       it.el.style.fontSize = Math.max(it.id === 'time' ? 8 : 10, Math.round(Math.min(want, byWidth))) + 'px';
