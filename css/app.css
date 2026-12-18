@@ -831,3 +831,7 @@ textarea.yt-links { flex: 1; min-height: 84px; resize: vertical; font-size: 16px
 
 /* Arrange: a border that has lined up with buttons in another panel */
 .ytl-split.lined i { background: #4cc38a !important; box-shadow: 0 0 0 3px rgba(76,195,138,.35); }
+
+/* small YouTube logo on the floating player's Link button */
+.yt-linkb { display: inline-flex; align-items: center; gap: 6px; }
+.yt-linkb svg { width: 20px; height: 20px; flex: none; }
