@@ -286,8 +286,10 @@ function playerGroups(b) {
     { id: 'D', name: 'Start', items: [I('start', b.MK.startBtn), I('set', b.MK.setBtn), I('zero', b.MK.zeroBtn), I('fine', b.MK.fineBtn), I('clear', b.MK.clearBtn)],
       layout: ids => { const f = ids.includes('fine'); return { cols: 12, rows: 2, at: { start: [1, 1, 6, 1], set: [7, 1, 6, f ? 1 : 2], zero: [1, 2, 6, 1], fine: [7, 2, 4, 1], clear: [11, 2, 2, 1] }, same: [['start', 'zero']] }; } },
     // − 1.0× + on one line, the four speeds on the next
-    { id: 'E', name: 'Speed', items: [I('slower', b.slower), I('rate', b.rate), I('faster', b.faster), ...b.rateBtns.map((x, k) => I('r' + k, x)), ...(b.ads ? [I('ads', b.ads)] : [])],
-      layout: ids => { const ads = ids.includes('ads'); const at = { slower: [1, 1, 4, 1], rate: [5, 1, 4, 1], faster: [9, 1, 4, 1], ads: [1, 3, 12, 1] }; rateIds.forEach((id, k) => { at[id] = [1 + k * 3, 2, 3, 1]; }); return { cols: 12, rows: ads ? 3 : 2, at, same: [rateIds, ['slower', 'faster']] }; } },
+    { id: 'E', name: 'Speed', items: [I('slower', b.slower), I('rate', b.rate), I('faster', b.faster), ...b.rateBtns.map((x, k) => I('r' + k, x))],
+      layout: () => { const at = { slower: [1, 1, 4, 1], rate: [5, 1, 4, 1], faster: [9, 1, 4, 1] }; rateIds.forEach((id, k) => { at[id] = [1 + k * 3, 2, 3, 1]; }); return { cols: 12, rows: 2, at, same: [rateIds, ['slower', 'faster']] }; } },
+    // Ads? gets its own panel right of Speed, top to bottom; drag the border to size it (Muz). Floating window only.
+    ...(b.ads ? [{ id: 'F', name: 'Ads', items: [I('ads', b.ads)] }] : []),
   ];
 }
 // Like fmt but keeps tenths when there are any (a fine-tuned start such as 1:23.4).

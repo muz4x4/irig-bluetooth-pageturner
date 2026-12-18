@@ -828,3 +828,6 @@ textarea.yt-links { flex: 1; min-height: 84px; resize: vertical; font-size: 16px
   .pm-opt .pm-t b { font-size: 15px; }
   .pm-opt .pm-t small { font-size: 11px; }
 }
+
+/* Arrange: a border that has lined up with buttons in another panel */
+.ytl-split.lined i { background: #4cc38a !important; box-shadow: 0 0 0 3px rgba(76,195,138,.35); }
