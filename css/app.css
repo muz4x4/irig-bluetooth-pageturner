@@ -450,7 +450,8 @@ main { overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 /* ---------- YouTube-only songs ---------- */
 .sheet-mark { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: 13px; white-space: nowrap; }
 .sheet-mark svg { width: 15px; height: 15px; flex: none; }
-.song-details.sd-empty { display: none !important; }
+.song-details.sd-empty { visibility: hidden; } /* wide rows: keep the space so buttons line up (Muz) */
+@media (max-width: 1100px), (max-height: 500px) { .song-details.sd-empty { display: none !important; } } /* wrapped rows: no empty line */
 .practice-chip { color: #0c0d0f; background: #6cb4ff; font-weight: 700; }
 .check-row { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .check-row input { width: 22px; height: 22px; }
