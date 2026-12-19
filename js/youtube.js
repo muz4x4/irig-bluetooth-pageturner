@@ -25,6 +25,7 @@ const GLYPH = {
   start: '<rect x="3" y="4" width="4" height="16" rx="1.5" fill="#f5a623"/><path d="M20 5.2v13.6a1.2 1.2 0 0 1-1.9 1L8.6 13a1.2 1.2 0 0 1 0-2l9.5-6.8a1.2 1.2 0 0 1 1.9 1z" opacity=".6"/>',
   zero: '<rect x="3" y="4" width="4" height="16" rx="1.5"/><path d="M20 5.2v13.6a1.2 1.2 0 0 1-1.9 1L8.6 13a1.2 1.2 0 0 1 0-2l9.5-6.8a1.2 1.2 0 0 1 1.9 1z" opacity=".6"/>',
   auto: '<path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M20.5 3.5v5h-5z"/><path d="M10 8.6v6.8a.8.8 0 0 0 1.2.7l5.2-3.4a.8.8 0 0 0 0-1.4l-5.2-3.4a.8.8 0 0 0-1.2.7z"/>',
+  flagoff: '<path d="M6 21V4M6 4h11l-2.5 4L17 12H6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
   play: '<path d="M7 4.6v14.8a1.3 1.3 0 0 0 2 1.1l11.3-7.4a1.3 1.3 0 0 0 0-2.2L9 3.5a1.3 1.3 0 0 0-2 1.1z"/>',
   pause: '<rect x="5" y="4" width="5" height="16" rx="1.6"/><rect x="14" y="4" width="5" height="16" rx="1.6"/>',
   back: '<path d="M12 5l-7 7 7 7M20 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -278,7 +279,8 @@ function markControls(getP, after) {
   const go = t => { const P = getP(); if (!P.ready) return; P.player.seekTo(Math.max(0, t), true); setPos(P.song.youtube, t); after(); };
   const startBtn = h('button', { class: 'btn yt-back', 'aria-label': 'Back to the marked start', onclick: () => go(getP().song.ytStart || 0) }, ...gl('start', 'Start'), glyph('flag'));
   // Clear flag sits in the Start panel under Set start, Fine-tune to the right, only while a flag is set (Muz, v1.46.0; swapped v1.47.1)
-  const clearBtn = h('button', { class: 'btn yt-back yt-clear danger', 'aria-label': 'Clear the start flag', onclick: () => { const P = getP(); if (P.song && P.song.ytStart != null) { closeFine(); clearFlag(P.song); } } }, h('span', { class: 'yc-t' }, 'Clear ', glyph('flag')), markLbl);
+  const clearBtn = h('button', { class: 'btn yt-back yt-clear', 'aria-label': 'Clear the start flag', onclick: () => { const P = getP(); if (P.song && P.song.ytStart != null) { closeFine(); clearFlag(P.song); } } }, glyph('flagoff'), markLbl);
+  // Amber outline, crossed-out flag + start time, no word (Muz, v1.47.1)
   // The start time shows on Clear ⚑, not on Fine-tune (Muz, v1.47.1)
   const zeroBtn = h('button', { class: 'btn yt-back', 'aria-label': 'Back to the very beginning', onclick: () => go(0) }, ...gl('zero', '0:00'));
   const setBtn = h('button', { class: 'btn yt-back yt-set', onclick: async () => {
