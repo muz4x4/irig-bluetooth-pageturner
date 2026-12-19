@@ -539,6 +539,17 @@ main { overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
 .bkf-grid { flex: none; max-height: 50vh; }
 .bkf-new { display: flex; gap: 10px; margin-top: 12px; }
 .bkf-new input { flex: 1; min-width: 0; font-size: 17px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+.bk-h { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 18px 0 4px; color: var(--text); }
+.bk-space { margin: 6px 0; }
+.bk-path { color: var(--amber); }
+.btn.small { padding: 6px 10px; min-height: 0; font-size: 14px; margin-left: 4px; vertical-align: middle; }
+.btn.small svg { margin-right: 4px; }
+.bk-pick { display: flex; flex-direction: column; gap: 6px; margin: 6px 0; }
+.bk-pick-l { font-weight: 600; }
+.bk-tiles .set-tile { min-height: 60px; }
+.bk-name-row { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; font-weight: 600; }
+.bk-name-box { display: flex; align-items: center; gap: 6px; }
+.bk-name { flex: 1; min-width: 0; font-size: 17px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
 .set-grid .set-tile { min-height: 92px; }
 .modal-full .search { flex: none; }
 @media (orientation: portrait) { .set-tile b { font-size: 15px; } .set-tiles { gap: 8px; } }
