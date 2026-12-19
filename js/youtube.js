@@ -229,7 +229,7 @@ function markControls(getP, after) {
     toast('Start flag cleared: videos open at 0:00', { label: 'Undo', fn: async () => { song.ytStart = was; await saveSong(song); show(); } });
   };
   const fineTxt = h('span', { class: 'yt-fine-t' }, '± Fine-tune popup');
-  const fineBtn = h('button', { class: 'btn yt-fine', 'aria-label': 'Fine-tune the start', onclick: () => fineTune() }, fineTxt, markLbl);
+  const fineBtn = h('button', { class: 'btn yt-fine', 'aria-label': 'Fine-tune the start', onclick: () => fineTune() }, fineTxt);
   let fine = null;
   // A vertical slider, up to 3 s either way. Each move jumps the video to the new start and plays it so you can hear it.
   function fineTune() {
@@ -277,8 +277,9 @@ function markControls(getP, after) {
   }
   const go = t => { const P = getP(); if (!P.ready) return; P.player.seekTo(Math.max(0, t), true); setPos(P.song.youtube, t); after(); };
   const startBtn = h('button', { class: 'btn yt-back', 'aria-label': 'Back to the marked start', onclick: () => go(getP().song.ytStart || 0) }, ...gl('start', 'Start'), glyph('flag'));
-  // Clear flag sits in the Start panel, right of Set start and Fine-tune, only while a flag is set (Muz, v1.46.0)
-  const clearBtn = h('button', { class: 'btn yt-back yt-clear danger', 'aria-label': 'Clear the start flag', onclick: () => { const P = getP(); if (P.song && P.song.ytStart != null) { closeFine(); clearFlag(P.song); } } }, h('span', { class: 'yc-t' }, 'Clear'), h('span', { class: 'yc-t' }, 'flag ', glyph('flag')));
+  // Clear flag sits in the Start panel under Set start, Fine-tune to the right, only while a flag is set (Muz, v1.46.0; swapped v1.47.1)
+  const clearBtn = h('button', { class: 'btn yt-back yt-clear danger', 'aria-label': 'Clear the start flag', onclick: () => { const P = getP(); if (P.song && P.song.ytStart != null) { closeFine(); clearFlag(P.song); } } }, h('span', { class: 'yc-t' }, 'Clear ', glyph('flag')), markLbl);
+  // The start time shows on Clear ⚑, not on Fine-tune (Muz, v1.47.1)
   const zeroBtn = h('button', { class: 'btn yt-back', 'aria-label': 'Back to the very beginning', onclick: () => go(0) }, ...gl('zero', '0:00'));
   const setBtn = h('button', { class: 'btn yt-back yt-set', onclick: async () => {
     const P = getP(); if (!P.ready) return;
@@ -298,7 +299,7 @@ function markControls(getP, after) {
     const has = song && song.ytStart != null;
     // No start flag yet: only "Set start ⚑" (and 0:00) show; the flag buttons appear once one is set (Muz, v1.42.1)
     fineBtn.hidden = startBtn.hidden = clearBtn.hidden = !has;
-    if (has) markLbl.textContent = 'start ' + fmtT(song.ytStart);
+    if (has) markLbl.textContent = fmtT(song.ytStart);
     if (fine && fine.song !== song) fine.close();
     if (mk.onShow) mk.onShow();
   }
@@ -327,7 +328,7 @@ function playerGroups(b) {
     // with a flag: Clear flag ⚑ on the right, the height of both rows
     { id: 'D', name: 'Start', items: [I('start', b.MK.startBtn), I('set', b.MK.setBtn), I('zero', b.MK.zeroBtn), I('fine', b.MK.fineBtn), I('clear', b.MK.clearBtn)],
       layout: ids => { const f = ids.includes('fine'), st = ids.includes('start'), c = ids.includes('clear'); const C = c ? 16 : 12;
-        return { cols: C, rows: 2, at: { start: [1, 1, 6, 1], set: [7, 1, 6, f ? 1 : 2], zero: st ? [1, 2, 6, 1] : [1, 1, 6, 2], fine: [7, 2, 6, 1], clear: [13, 1, 4, 2] }, same: st ? [['start', 'zero']] : [] }; } },
+        return { cols: C, rows: 2, at: { start: [1, 1, 6, 1], set: [7, 1, 6, f ? 1 : 2], zero: st ? [1, 2, 6, 1] : [1, 1, 6, 2], fine: [13, 1, 4, 2], clear: [7, 2, 6, 1] }, same: st ? [['start', 'zero']] : [] }; } },
     // − 1.0× + on one line, the four speeds on the next
     { id: 'E', name: 'Speed', items: [I('slower', b.slower), I('rate', b.rate), I('faster', b.faster), ...b.rateBtns.map((x, k) => I('r' + k, x))],
       layout: () => { const at = { slower: [1, 1, 4, 1], rate: [5, 1, 4, 1], faster: [9, 1, 4, 1] }; rateIds.forEach((id, k) => { at[id] = [1 + k * 3, 2, 3, 1]; }); return { cols: 12, rows: 2, at, same: [rateIds, ['slower', 'faster']] }; } },
