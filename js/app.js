@@ -22,7 +22,7 @@ import { editSongName, tidyArtists, nameParts } from './artists.js';
 import { backupLevel, markBackedUp, clearChanges, seedFrom } from './backupstate.js';
 import { HELP_SHOTS } from './helpshots.js';
 
-export const APP_VERSION = '1.37.0';
+export const APP_VERSION = '1.38.0';
 // After a rotation, make sure nothing is left scrolled (iPadOS sometimes keeps an old scroll offset).
 window.addEventListener('orientationchange', () => setTimeout(() => { window.scrollTo(0, 0); document.scrollingElement && (document.scrollingElement.scrollTop = 0); }, 300));
 // Stop Safari zooming the whole app on a pinch; the editor does its own zoom.
@@ -65,7 +65,7 @@ pedalPill.addEventListener('click', openPedalSetup);
 // The cloud button asks first, so a stray tap never starts a backup.
 document.getElementById('backupBtn').addEventListener('click', async () => {
   const last = localStorage.getItem('mpt.lastBackup'), bl = backupLevel(state.songs.length);
-  if (await confirmBox('Back up to your Drive now?', bl.text + ' ' + (last ? `(Last backup: ${new Date(last).toLocaleString('en-AU')}.) ` : '') + 'This saves all songs, notes, sets and gigs to the Muz Page Turner folder in your Google Drive. Keep the app open with the screen on until it finishes.', 'Back up now')) backupNow();
+  if (await confirmBox('Back up to your Drive now?', bl.text + ' ' + (last ? `(Last backup: ${new Date(last).toLocaleString('en-AU')}.) ` : '') + `This saves all songs, notes, sets and gigs to ${drive.backupFolderPath()} in your Google Drive.` + ' Keep the app open with the screen on until it finishes.', 'Back up now')) backupNow();
 });
 // Traffic light on the backup button: green backed up, yellow some changes, red back up soon.
 const backupBtn = document.getElementById('backupBtn');
@@ -633,7 +633,7 @@ async function restoreFromDrive() {
           if (!await confirmBox('Replace everything?', `Songs, notes and setlists on this device will be replaced by “${f.name}”.`, 'Restore', true)) return;
           try { toast('Restoring…'); const r = await restoreBackup(await drive.downloadDriveBackup(f.id)); await afterRestore(r); }
           catch (e) { toast('Restore failed: ' + e.message); }
-        } }, h('b', null, f.name)));
+        } }, h('b', null, f.name), h('span', { class: 'muted' }, ' · ' + f.folder)));
       }
       box.append(list);
     });
@@ -641,6 +641,63 @@ async function restoreFromDrive() {
     if (e instanceof drive.NeedSignIn) drive.signIn('restore');
     else toast('Could not list backups: ' + e.message);
   }
+}
+
+// Choose which folder Drive backups go to. All are new folders the app makes inside
+// My Drive › Muz Page Turner, so the app never writes anywhere else.
+async function chooseBackupFolder() {
+  let folders;
+  try { toast('Reading your backup folders…'); folders = await drive.listBackupFolders(); }
+  catch (e) {
+    if (e instanceof drive.NeedSignIn) toast(e.message, { label: 'Connect', fn: () => drive.signIn('bkfolder') });
+    else toast('Could not read your folders: ' + e.message);
+    return;
+  }
+  const cur = drive.chosenBackupFolder();
+  const curF = folders.find(f => cur ? f.id === cur.id : f.isDefault) || folders[0];
+  modal((box, close) => {
+    const grid = h('div', { class: 'set-grid bkf-grid' });
+    const tile = f => h('button', { class: 'set-tile' + (f === curF ? ' on' : ''), 'aria-pressed': String(f === curF), onclick: () => pick(f) },
+      h('b', null, f.name), h('span', { class: 'st-sub' }, `${f.count} backup${f.count === 1 ? '' : 's'}${f.isDefault ? ' · default' : ''}${f === curF ? ' · in use' : ''}`));
+    const input = h('input', { type: 'text', placeholder: 'New folder name, e.g. Gigs 2027', maxlength: 60, enterkeyhint: 'done',
+      onkeydown: e => { if (e.key === 'Enter') make(); } });
+    const newRow = h('div', { class: 'bkf-new', hidden: true }, input,
+      h('button', { class: 'btn primary', onclick: () => make() }, 'Create'));
+    const newTile = h('button', { class: 'set-tile new', onclick: () => { newRow.hidden = false; newTile.hidden = true; input.focus(); } }, h('b', null, '+ New folder'));
+    grid.append(...folders.map(tile), newTile);
+    async function make() {
+      try { const f = await drive.createBackupFolder(input.value); close(); await pick(f, true); }
+      catch (e) { if (e instanceof drive.NeedSignIn) { close(); drive.signIn('bkfolder'); } else toast(e.message); }
+    }
+    async function pick(f, made) {
+      if (f === curF) { close(); return; }
+      close();
+      let move = false;
+      if (curF && curF.count) {
+        move = await new Promise(res => modal((b, c) => {
+          b.append(h('div', { class: 'modal-head' }, h('h2', null, `Use “${f.name}” for backups`)),
+            h('p', { class: 'hint' }, `“${curF.name}” has ${curF.count} backup${curF.count === 1 ? '' : 's'}. Restore can still find them either way.`),
+            h('div', { class: 'set-grid bkf-grid' },
+              h('button', { class: 'set-tile', onclick: () => { res(true); c(); } }, h('b', null, 'Move my backups there'), h('span', { class: 'st-sub' }, `${curF.count} file${curF.count === 1 ? '' : 's'} move to “${f.name}”`)),
+              h('button', { class: 'set-tile', onclick: () => { res(false); c(); } }, h('b', null, 'Leave them where they are'), h('span', { class: 'st-sub' }, `New backups go to “${f.name}”`))),
+            h('div', { style: { display: 'flex', justifyContent: 'flex-end' } }, h('button', { class: 'btn', onclick: () => { res(null); c(); } }, 'Cancel')));
+        }, { onClose: () => res(null) }));
+        if (move === null) return;
+      }
+      try {
+        if (move) { toast('Moving backups…'); await drive.moveBackups(curF.id, f.id); }
+        drive.setBackupFolder(f);
+        toast(`Backups now go to “${f.name}”${move ? '. Old backups moved there.' : ''}`);
+        if (view === 'settings') go('settings');
+      } catch (e) {
+        if (e instanceof drive.NeedSignIn) toast(e.message, { label: 'Connect', fn: () => drive.signIn('bkfolder') });
+        else toast('Could not change folder: ' + e.message);
+      }
+    }
+    box.append(h('div', { class: 'modal-head' }, h('h2', null, 'Backup folder'), h('button', { class: 'btn', onclick: close }, 'Close')),
+      h('p', { class: 'hint' }, `Tap a folder to send backups there. All of them are in My Drive › Muz Page Turner. Each folder keeps its 10 newest backups.`),
+      grid, newRow);
+  });
 }
 
 function shareWithBand() {
@@ -726,6 +783,8 @@ function renderSettings() {
     h('div', { class: 'view-head' },
       h('button', { class: 'btn primary', disabled: !drive.isConfigured(), onclick: backupNow }, icon('cloud'), 'Back up to my Drive'),
       h('button', { class: 'btn', disabled: !drive.isConfigured(), onclick: restoreFromDrive }, 'Restore from my Drive')),
+    h('div', { class: 'bkf-line' }, h('span', null, 'Backups go to: ', h('b', null, drive.backupFolderPath())),
+      h('button', { class: 'btn', disabled: !drive.isConfigured(), onclick: chooseBackupFolder }, icon('folder'), 'Choose backup folder…')),
     h('div', { class: 'view-head' },
       h('button', { class: 'btn', onclick: async () => {
         try { toast('Preparing backup file…'); await saveFile(`Muz Page Turner backup ${new Date().toISOString().slice(0, 10)}.json`, await makeBackup(), 'application/json'); }
@@ -925,6 +984,7 @@ async function start() {
   else if (r && r.pending === 'restore') { go('settings'); restoreFromDrive(); }
   else if (r && r.pending === 'import') go('import');
   else if (r && r.pending === 'settings') go('settings');
+  else if (r && r.pending === 'bkfolder') { go('settings'); chooseBackupFolder(); }
   else if (r && r.pending === 'runsheet') { go('library'); openRunSheet(); chooseRunSheet(); }
   else go('library');
   if (r && !r.error && r.pending !== 'backup') toast('Google Drive connected');
