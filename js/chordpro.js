@@ -352,7 +352,11 @@ export async function makeSheetPdf(text, opts = {}, keyInfo = null, extra = {}) 
   const colW = (W - M.x * 2 - gap * (cols - 1)) / cols;
   const title = extra.name || song.title || 'Untitled';
   const artist = extra.name ? (extra.artist || '') : (song.artist || extra.artist || '');
-  const headH = 22 + 8 + (artist || tk || song.capo ? 18 : 0) + 10;
+  // Header style (design options for Muz, v1.47.1): 'A' plain, 'B' page pill, 'C' dark band. Title + page number on every page.
+  const hdr = extra.hdr || 'A';
+  const bandH = 34;
+  const headH = (hdr === 'C' ? bandH + 6 : 22 + 8) + (artist || tk || song.capo ? 18 : 0) + 10;
+  const head2H = hdr === 'C' ? bandH + 12 : 34;
 
   const plan = fs => {
     // groups that must stay together: a chord row + its words; a tag + the next group
@@ -367,7 +371,7 @@ export async function makeSheetPdf(text, opts = {}, keyInfo = null, extra = {}) 
       groups.push({ rows: g, h: g.reduce((a, r) => a + hOf(r), 0) });
     }
     const pages = [[[]]]; let c = 0;
-    const room = p => H - M.top - M.bottom - (p === 0 ? headH : 0);
+    const room = p => H - M.top - M.bottom - (p === 0 ? headH : head2H);
     const isBlank = g => g.rows.length === 1 && g.rows[0].kind === 'blank';
     // Blocks (a verse, a chorus…) run from one blank line to the next. A block is never split
     // between columns or pages unless it is taller than a whole page (Muz).
@@ -411,13 +415,34 @@ export async function makeSheetPdf(text, opts = {}, keyInfo = null, extra = {}) 
   pages.forEach((pcols, pi) => {
     const page = doc.addPage(A4);
     let top = H - M.top;
-    if (pi === 0) {
-      let ts = 22; while (ts > 12 && F.hb.widthOfTextAtSize(safe(F.hb, title), ts) > W - M.x * 2) ts -= 1;
-      page.drawText(safe(F.hb, title), { x: M.x, y: top - ts, size: ts, font: F.hb, color: COL.text });
-      if (subText) page.drawText(safe(F.h, subText), { x: M.x, y: top - 22 - 8 - 12, size: 12, font: F.h, color: COL.grey });
-      top -= headH;
+    const many = pages.length > 1, n = pages.length;
+    const pgTxt = hdr === 'B' ? `Page ${pi + 1} of ${n}` : `${pi + 1} / ${n}`;
+    const pgSize = hdr === 'B' ? 14 : 20;
+    const pgFont = F.hb;
+    const pgW = many ? pgFont.widthOfTextAtSize(pgTxt, pgSize) + (hdr === 'B' ? 20 : 0) : 0;
+    const tMax = 22;
+    let ts = tMax; while (ts > 12 && F.hb.widthOfTextAtSize(safe(F.hb, title), ts) > W - M.x * 2 - pgW - 16) ts -= 1;
+    if (hdr === 'C') {
+      page.drawRectangle({ x: M.x - 10, y: top - bandH, width: W - (M.x - 10) * 2, height: bandH, color: rgb(0.1, 0.1, 0.11) });
+      page.drawText(safe(F.hb, title), { x: M.x, y: top - bandH + (bandH - ts * 0.72) / 2, size: ts, font: F.hb, color: rgb(1, 1, 1) });
+      if (many) page.drawText(pgTxt, { x: W - M.x - pgW, y: top - bandH + (bandH - pgSize * 0.72) / 2, size: pgSize, font: pgFont, color: rgb(1, 0.78, 0.3) });
+      if (pi === 0 && subText) page.drawText(safe(F.h, subText), { x: M.x, y: top - bandH - 6 - 13, size: 12, font: F.h, color: COL.grey });
+      top -= pi === 0 ? headH : head2H;
     } else {
-      page.drawText(safe(F.h, `${title}  (page ${pi + 1})`), { x: M.x, y: H - 24, size: 9, font: F.h, color: COL.grey });
+      page.drawText(safe(F.hb, title), { x: M.x, y: top - ts, size: ts, font: F.hb, color: COL.text });
+      if (many) {
+        if (hdr === 'B') {
+          page.drawRectangle({ x: W - M.x - pgW, y: top - 22 - 3, width: pgW, height: 26, color: rgb(0.15, 0.15, 0.17) });
+          page.drawText(pgTxt, { x: W - M.x - pgW + 10, y: top - 22 + 4, size: pgSize, font: pgFont, color: rgb(1, 1, 1) });
+        } else page.drawText(pgTxt, { x: W - M.x - pgW, y: top - 20, size: pgSize, font: pgFont, color: COL.text });
+      }
+      if (pi === 0) {
+        if (subText) page.drawText(safe(F.h, subText), { x: M.x, y: top - 22 - 8 - 12, size: 12, font: F.h, color: COL.grey });
+        top -= headH;
+      } else {
+        page.drawLine({ start: { x: M.x, y: top - 28 }, end: { x: W - M.x, y: top - 28 }, thickness: 0.8, color: COL.grey });
+        top -= head2H;
+      }
     }
     pcols.forEach((groups, ci) => {
       const x0 = M.x + ci * (colW + gap);
