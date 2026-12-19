@@ -1,11 +1,11 @@
 // Muz Page Turner: main app shell, Library, Import and Settings screens.
 import { h, icon, toast, modal, confirmBox, pickFiles, alphaIndex, letterOf } from './ui.js';
-import { state, loadAll, saveSong, addSongFromPdf, deleteSong, sortSongs, setRunSheet, removeRunSheet, isVideoSong } from './store.js';
+import { fullName, state, loadAll, saveSong, addSongFromPdf, deleteSong, sortSongs, setRunSheet, removeRunSheet, isVideoSong } from './store.js';
 import { ytButton, editLink, addFromYouTube } from './youtube.js';
 import { gigBar, gigLabel } from './gigs.js';
 import { initRunSheet, toggleRunSheet, openRunSheet, closeRunSheet, refreshRunSheet, updateRunSheetButtons, isRunSheetOpen } from './runsheet.js';
 import { annCount, BANNER_COLORS } from './annot.js';
-import { filterChips, filterSongs, getFilter } from './songfilter.js';
+import { filterChips, filterSongs, getFilter, searchRow } from './songfilter.js';
 import { setTilesRow, noteUse } from './setpicker.js';
 import { needsAnalysis, analyseSong, keyName, isTransposed, targetKey } from './transpose.js';
 import { openEditor } from './editor.js';
@@ -18,7 +18,7 @@ import { makeBackup, restoreBackup, saveFile, shareInfo, makeShare, readShare, i
 import { exportAnnotatedPdf } from './export.js';
 import { clearRenderCache, forgetDoc } from './pdfrender.js';
 import { HELP, HELP_INTRO } from './help.js';
-import { editArtist, tidyArtists } from './artists.js';
+import { editSongName, tidyArtists, nameParts } from './artists.js';
 import { backupLevel, markBackedUp, clearChanges, seedFrom } from './backupstate.js';
 import { HELP_SHOTS } from './helpshots.js';
 
@@ -139,8 +139,8 @@ function choosePlay() {
 
 // ---------------- Library ----------------
 function renderLibrary() {
-  const search = h('input', { type: 'search', placeholder: 'Search songs', value: libFilter, 'aria-label': 'Search songs' });
   const listEl = h('div', { class: 'list' });
+  const sr = searchRow('library', { value: libFilter, onText: v => { libFilter = v; fill(); }, onArtist: () => fill() });
   const count = h('span', { class: 'sub' });
   const chips = filterChips('library', () => fill());
   const nameCol = nameColumn(listEl);
@@ -190,10 +190,9 @@ function renderLibrary() {
         h('p', null, 'Tap “Add PDFs from Files” to bring in PDFs saved on this iPad, or import from The Pints.')));
     } else if (!songs.length) listEl.append(h('div', { class: 'empty' }, getFilter('library').id === 'all' ? 'No songs match.' : `No songs match. Showing only “${getFilter('library').label}”: tap All to see every song.`));
   };
-  search.addEventListener('input', () => { libFilter = search.value; fill(); });
   fill();
   main.replaceChildren(h('div', { class: 'view' },
-    h('div', { class: 'view-head lib-head' }, h('h1', null, 'Song library'), count, h('label', { class: 'search' }, icon('search'), search)),
+    h('div', { class: 'view-head lib-head' }, h('h1', null, 'Song library'), count),
     h('div', { class: 'view-head lib-actions' },
       h('button', { class: 'btn outline', onclick: importFromFiles }, '+ Add PDFs from Files'),
       h('button', { class: 'btn outline', onclick: () => go('import') }, '+ Import from The Pints'),
@@ -201,8 +200,9 @@ function renderLibrary() {
       h('button', { class: 'btn primary add-one', onclick: () => addMenu() }, '+ Add songs'),
       h('button', { class: 'btn tidy-btn', hidden: selMode || !state.songs.length, onclick: () => tidyArtists(render) }, 'Tidy names…'), selBtn),
     selBar,
-    h('p', { class: 'hint' }, selMode ? 'Tap songs to tick them, then Delete selected. Tap Done to finish.' : 'Tap a song to play it. The pencil renames it. Edit Song opens the banner, drawing, text and key editor.'),
+    h('p', { class: 'hint' }, selMode ? 'Tap songs to tick them, then Delete selected. Tap Done to finish.' : 'Tap a song to play it. The pencil changes its name and artist. Edit Song opens the banner, drawing, text and key editor.'),
     chips.el,
+    sr.el,
     colHead,
     alphaIndex(listEl)));
   nameCol.place();
@@ -263,21 +263,9 @@ function nameColumn(listEl) {
 function songRow(s, i, sel, list) {
   // Tap the name to play the song (practice). The pencil renames it. In select mode a tap ticks it.
   const name = h('button', { class: 'name-input name-play', 'aria-label': (sel ? 'Select ' : 'Play ') + s.name, onclick: () => sel ? sel.toggle() : play([s.id], s.name) },
-    icon('play'), h('span', null, s.name));
-  const startRename = () => {
-    const inp = h('input', { class: 'name-input', value: s.name, 'aria-label': 'Song name' });
-    let done = false;
-    const finish = async save => {
-      if (done) return; done = true;
-      const v = inp.value.trim();
-      if (save && v && v !== s.name) { s.name = v; await saveSong(s); sortSongs(); toast('Name saved'); }
-      render();
-    };
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); });
-    inp.addEventListener('blur', () => finish(true));
-    name.replaceWith(inp); inp.focus(); inp.select();
-  };
-  const renameBtn = h('button', { class: 'btn icon rename-btn', 'aria-label': 'Rename ' + s.name, onclick: startRename }, icon('pencil'));
+    icon('play'), h('span', null, ...nameParts(s)));
+  const startRename = () => editSongName(s, render);
+  const renameBtn = h('button', { class: 'btn icon rename-btn', 'aria-label': 'Change name or artist of ' + s.name, onclick: startRename }, icon('pencil'));
   const { strokes, texts } = annCount(s);
   const marks = [strokes && `${strokes} drawing${strokes > 1 ? 's' : ''}`, texts && `${texts} text`].filter(Boolean).join(' · ');
   const hasB = s.banner && s.banner.text && s.banner.text.trim();
@@ -289,7 +277,6 @@ function songRow(s, i, sel, list) {
   const row = h('div', { class: 'row song-row' + (sel && sel.on ? ' sel' : ''), 'data-letter': letterOf(s.name), onclick: e => { if (!e.target.closest('button, input, a')) sel ? sel.toggle() : play([s.id], s.name); } },
     sel ? h('input', { type: 'checkbox', class: 'sel-box', checked: sel.on, 'aria-label': 'Select ' + s.name, onclick: e => { e.stopPropagation(); sel.toggle(); } }) : h('span', { class: 'num' }, String(i + 1)), name, renameBtn,
     h('span', { class: 'song-details' },
-    h('button', { class: 'chip artist-chip' + (s.artist ? '' : ' none'), title: s.artist ? 'Change artist' : 'Add artist', onclick: e => { e.stopPropagation(); editArtist(s, render); } }, s.artist || '+ Artist'),
     isVideoSong(s) ? h('span', { class: 'chip pages-chip vid-chip' }, '▶ Video') : h('span', { class: 'chip pages-chip' }, `${s.pageCount} page${s.pageCount === 1 ? '' : 's'}`),
     h('span', { class: 'chip key-chip' + (isTransposed(s) ? ' on' : '') + (s.key && s.key.orig ? '' : ' none'), title: 'Key' },
       !(s.key && s.key.orig) ? '' : isTransposed(s) ? `${keyName(s.key.orig)} → ${keyName(targetKey(s))}` : `Key ${keyName(s.key.orig)}`),
@@ -341,9 +328,8 @@ function songMenu(s, rename) {
   modal((box, close) => {
     box.append(h('div', { class: 'modal-head' }, h('h2', null, s.name), h('button', { class: 'btn', onclick: close }, 'Close')),
       h('div', { class: 'menu-list' },
-        rename ? h('button', { class: 'btn', onclick: () => { close(); setTimeout(rename, 50); } }, icon('pencil'), 'Rename') : null,
+        rename ? h('button', { class: 'btn', onclick: () => { close(); setTimeout(rename, 50); } }, icon('pencil'), 'Song name and artist') : null,
         h('button', { class: 'btn', onclick: () => { close(); play([s.id], s.name); } }, icon('play'), 'Play this song'),
-        h('button', { class: 'btn', onclick: () => { close(); editArtist(s, render); } }, s.artist ? `Artist: ${s.artist}` : 'Add artist'),
         h('button', { class: 'btn', onclick: () => { close(); openSongEditor(s); } }, icon('editsong'), 'Edit Song'),
         h('button', { class: 'btn', onclick: () => { close(); editLink(s, render); } }, s.youtube ? 'Change or remove YouTube link' : 'Add YouTube link'),
         isVideoSong(s) ? null : h('button', { class: 'btn', onclick: async () => { close(); await exportOne(s); } }, icon('doc'), 'Save PDF with my notes'),
