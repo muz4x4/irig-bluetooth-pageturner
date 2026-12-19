@@ -18,10 +18,11 @@ import { makeBackup, restoreBackup, saveFile, shareInfo, makeShare, readShare, i
 import { exportAnnotatedPdf } from './export.js';
 import { clearRenderCache, forgetDoc } from './pdfrender.js';
 import { HELP, HELP_INTRO } from './help.js';
+import { editArtist, tidyArtists } from './artists.js';
 import { backupLevel, markBackedUp, clearChanges, seedFrom } from './backupstate.js';
 import { HELP_SHOTS } from './helpshots.js';
 
-export const APP_VERSION = '1.36.0';
+export const APP_VERSION = '1.37.0';
 // After a rotation, make sure nothing is left scrolled (iPadOS sometimes keeps an old scroll offset).
 window.addEventListener('orientationchange', () => setTimeout(() => { window.scrollTo(0, 0); document.scrollingElement && (document.scrollingElement.scrollTop = 0); }, 300));
 // Stop Safari zooming the whole app on a pinch; the editor does its own zoom.
@@ -197,7 +198,8 @@ function renderLibrary() {
       h('button', { class: 'btn outline', onclick: importFromFiles }, '+ Add PDFs from Files'),
       h('button', { class: 'btn outline', onclick: () => go('import') }, '+ Import from The Pints'),
       h('button', { class: 'btn outline', onclick: () => addFromYouTube(render) }, '+ Add from YouTube'),
-      h('button', { class: 'btn primary add-one', onclick: () => addMenu() }, '+ Add songs'), selBtn),
+      h('button', { class: 'btn primary add-one', onclick: () => addMenu() }, '+ Add songs'),
+      h('button', { class: 'btn tidy-btn', hidden: selMode || !state.songs.length, onclick: () => tidyArtists(render) }, 'Tidy names…'), selBtn),
     selBar,
     h('p', { class: 'hint' }, selMode ? 'Tap songs to tick them, then Delete selected. Tap Done to finish.' : 'Tap a song to play it. The pencil renames it. Edit Song opens the banner, drawing, text and key editor.'),
     chips.el,
@@ -287,6 +289,7 @@ function songRow(s, i, sel, list) {
   const row = h('div', { class: 'row song-row' + (sel && sel.on ? ' sel' : ''), 'data-letter': letterOf(s.name), onclick: e => { if (!e.target.closest('button, input, a')) sel ? sel.toggle() : play([s.id], s.name); } },
     sel ? h('input', { type: 'checkbox', class: 'sel-box', checked: sel.on, 'aria-label': 'Select ' + s.name, onclick: e => { e.stopPropagation(); sel.toggle(); } }) : h('span', { class: 'num' }, String(i + 1)), name, renameBtn,
     h('span', { class: 'song-details' },
+    h('button', { class: 'chip artist-chip' + (s.artist ? '' : ' none'), title: s.artist ? 'Change artist' : 'Add artist', onclick: e => { e.stopPropagation(); editArtist(s, render); } }, s.artist || '+ Artist'),
     isVideoSong(s) ? h('span', { class: 'chip pages-chip vid-chip' }, '▶ Video') : h('span', { class: 'chip pages-chip' }, `${s.pageCount} page${s.pageCount === 1 ? '' : 's'}`),
     h('span', { class: 'chip key-chip' + (isTransposed(s) ? ' on' : '') + (s.key && s.key.orig ? '' : ' none'), title: 'Key' },
       !(s.key && s.key.orig) ? '' : isTransposed(s) ? `${keyName(s.key.orig)} → ${keyName(targetKey(s))}` : `Key ${keyName(s.key.orig)}`),
@@ -340,6 +343,7 @@ function songMenu(s, rename) {
       h('div', { class: 'menu-list' },
         rename ? h('button', { class: 'btn', onclick: () => { close(); setTimeout(rename, 50); } }, icon('pencil'), 'Rename') : null,
         h('button', { class: 'btn', onclick: () => { close(); play([s.id], s.name); } }, icon('play'), 'Play this song'),
+        h('button', { class: 'btn', onclick: () => { close(); editArtist(s, render); } }, s.artist ? `Artist: ${s.artist}` : 'Add artist'),
         h('button', { class: 'btn', onclick: () => { close(); openSongEditor(s); } }, icon('editsong'), 'Edit Song'),
         h('button', { class: 'btn', onclick: () => { close(); editLink(s, render); } }, s.youtube ? 'Change or remove YouTube link' : 'Add YouTube link'),
         isVideoSong(s) ? null : h('button', { class: 'btn', onclick: async () => { close(); await exportOne(s); } }, icon('doc'), 'Save PDF with my notes'),

@@ -20,7 +20,7 @@ export const HELP_INTRO = {
   features: [
     'Play mode: full screen, pedal, tap or swipe page turns, next-song warnings.',
     'Setlists and gigs: drag songs into sets; each gig has its own sets and Run Sheet.',
-    'Import from The Pints: search, convert to PDF, add to your Library.',
+    'Import from The Pints: search, convert to PDF, add to your Library, with artists kept tidy.',
     'Edit Song: stage-note banner, Apple Pencil drawing and text boxes.',
     'Change key: chords transposed right on the sheet.',
     'YouTube for every song: start marks, speed, skip back, auto-next, Sheets or YouTube play.',
@@ -54,6 +54,9 @@ export const HELP = [
     'From YouTube (practice songs with no chord sheet): Library › “+ Add from YouTube”. See “Practice songs from YouTube” below.',
   ] },
   { title: 'Library', items: [
+    'Artists: each song can have an artist, shown as a chip in its row (“+ Artist” when it has none). Tap the chip (or ⋯ › Artist) and start typing: artists you already have show as big rows, so tap one and the spelling always matches. If it’s someone new, tap “+ New artist”. Common misspellings are fixed for you (for example CCR becomes Creedence Clearwater Revival).',
+    '“Tidy names…” suggests a clean title and an artist for every song: it takes the artist out of names like “Khe Sanh – Cold Chisel”, drops extras like “- G”, “NEW” or “chords”, fixes spellings and ALL CAPS, and fills in the artist for well-known songs. You see every change with a tick and can type over any of them; rows marked “check artist” (songs with more than one famous version) start unticked. Nothing changes until you tap Apply, and Undo puts it all back.',
+    'Filter by artist: tap “👤 Artist…” at the start of the filter chips and pick an artist from the tiles (or “No artist yet”). The chip then shows the artist; tap its ✕ to see everyone again. The search box also finds songs by artist. The Setlists library has the same filter, remembered separately.',
     'Tap a song to play it (practice).',
     'Tap the pencil to rename a song. The list is always A–Z.',
     'Search: type part of a name in the search box. The ✕ in the box clears it. Search boxes in Setlists and Import have the ✕ too.',

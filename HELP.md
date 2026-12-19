@@ -18,7 +18,7 @@ Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press 
 
 1. Play mode: full screen, pedal, tap or swipe page turns, next-song warnings.
 2. Setlists and gigs: drag songs into sets; each gig has its own sets and Run Sheet.
-3. Import from The Pints: search, convert to PDF, add to your Library.
+3. Import from The Pints: search, convert to PDF, add to your Library, with artists kept tidy.
 4. Edit Song: stage-note banner, Apple Pencil drawing and text boxes.
 5. Change key: chords transposed right on the sheet.
 6. YouTube for every song: start marks, speed, skip back, auto-next, Sheets or YouTube play.
@@ -71,16 +71,19 @@ Muz Page Turner is your band’s songbook on iPad and iPhone. Pick a set, press 
 14. ⋯ More: rename, delete and more
 15. A–Z: jump down the list
 
-1. Tap a song to play it (practice).
-2. Tap the pencil to rename a song. The list is always A–Z.
-3. Search: type part of a name in the search box. The ✕ in the box clears it. Search boxes in Setlists and Import have the ✕ too.
-4. Under each name: pages | key | your notes (banner text, or e.g. “1 drawing · 2 text”), lined up in columns. Nothing is shown when a song has no notes. An amber key like “G → A” means the song is transposed.
-5. The list keeps its place: after Edit Song, YouTube, renaming or playing you come back to where you were.
-6. Name column width: drag the amber ⟷ handle above the list to make the names wider or narrower. It is remembered, separately for portrait and landscape. Double tap the handle to go back to the normal width.
-7. Delete several songs: tap “Select…”, tick songs (tap a row or its box), or use “Select all shown” (it follows the filter and search). Tap “Delete selected”. The check box lists the songs and any sets they are in; they are taken out of those sets too. Tap Done to finish.
-8. Filter chips under the buttons: All, Sheets (songs with a PDF), ▶ YouTube only, Sheets + YouTube (a PDF with a video link) and Sheets, no YouTube. The number on each chip is how many songs it holds. Filters work together with search. The Library and the Setlists library list each remember their own filter, even after the app is closed.
-9. Jump down the list with the A–Z strip on the right (tap a letter or slide your finger). On a short screen letters are grouped, like A–C. Letters with no songs showing are dimmed. The Setlists library list has it too.
-10. “Edit Song” opens the editor (banner, drawing, text, key). ⋯ has Play, Save PDF with my notes, Replace PDF and Delete.
+1. Artists: each song can have an artist, shown as a chip in its row (“+ Artist” when it has none). Tap the chip (or ⋯ › Artist) and start typing: artists you already have show as big rows, so tap one and the spelling always matches. If it’s someone new, tap “+ New artist”. Common misspellings are fixed for you (for example CCR becomes Creedence Clearwater Revival).
+2. “Tidy names…” suggests a clean title and an artist for every song: it takes the artist out of names like “Khe Sanh – Cold Chisel”, drops extras like “- G”, “NEW” or “chords”, fixes spellings and ALL CAPS, and fills in the artist for well-known songs. You see every change with a tick and can type over any of them; rows marked “check artist” (songs with more than one famous version) start unticked. Nothing changes until you tap Apply, and Undo puts it all back.
+3. Filter by artist: tap “👤 Artist…” at the start of the filter chips and pick an artist from the tiles (or “No artist yet”). The chip then shows the artist; tap its ✕ to see everyone again. The search box also finds songs by artist. The Setlists library has the same filter, remembered separately.
+4. Tap a song to play it (practice).
+5. Tap the pencil to rename a song. The list is always A–Z.
+6. Search: type part of a name in the search box. The ✕ in the box clears it. Search boxes in Setlists and Import have the ✕ too.
+7. Under each name: pages | key | your notes (banner text, or e.g. “1 drawing · 2 text”), lined up in columns. Nothing is shown when a song has no notes. An amber key like “G → A” means the song is transposed.
+8. The list keeps its place: after Edit Song, YouTube, renaming or playing you come back to where you were.
+9. Name column width: drag the amber ⟷ handle above the list to make the names wider or narrower. It is remembered, separately for portrait and landscape. Double tap the handle to go back to the normal width.
+10. Delete several songs: tap “Select…”, tick songs (tap a row or its box), or use “Select all shown” (it follows the filter and search). Tap “Delete selected”. The check box lists the songs and any sets they are in; they are taken out of those sets too. Tap Done to finish.
+11. Filter chips under the buttons: All, Sheets (songs with a PDF), ▶ YouTube only, Sheets + YouTube (a PDF with a video link) and Sheets, no YouTube. The number on each chip is how many songs it holds. Filters work together with search. The Library and the Setlists library list each remember their own filter, even after the app is closed.
+12. Jump down the list with the A–Z strip on the right (tap a letter or slide your finger). On a short screen letters are grouped, like A–C. Letters with no songs showing are dimmed. The Setlists library list has it too.
+13. “Edit Song” opens the editor (banner, drawing, text, key). ⋯ has Play, Save PDF with my notes, Replace PDF and Delete.
 
 ## Setlists
 
