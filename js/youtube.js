@@ -54,8 +54,8 @@ function fromButton(getSong) {
     toast(fromStart() ? 'Videos now open at the start flag (or 0:00)' : 'Videos now carry on where you left off');
   } });
   const show = () => {
-    const sg = getSong && getSong(), flag = !!sg && sg.ytStart != null;
-    btn.replaceChildren(...(fromStart() ? [h('span', null, 'Start'), flag ? glyph('flag') : null].filter(Boolean) : [h('span', { class: 'yt-from-g' }, '⟲'), h('span', null, 'Resume')]));
+    // Always "Start ⚑" or "⟲ Resume", flag or not (Muz, v1.47.1)
+    btn.replaceChildren(...(fromStart() ? [h('span', null, 'Start'), glyph('flag')] : [h('span', { class: 'yt-from-g' }, '⟲'), h('span', null, 'Resume')]));
     btn.classList.toggle('resume', !fromStart());
   };
   const f = { btn, show };
