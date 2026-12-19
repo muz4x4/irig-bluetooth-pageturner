@@ -356,7 +356,8 @@ export async function makeSheetPdf(text, opts = {}, keyInfo = null, extra = {}) 
   const hdr = extra.hdr || 'A';
   const bandH = 34;
   const headH = (hdr === 'C' ? bandH + 6 : 22 + 8) + (artist || tk || song.capo ? 18 : 0) + 10;
-  const head2H = hdr === 'C' ? bandH + 12 : 34;
+  // Later pages: music starts at the same height as on page 1 (Muz, v1.47.1)
+  const head2H = headH;
 
   const plan = fs => {
     // groups that must stay together: a chord row + its words; a tag + the next group
