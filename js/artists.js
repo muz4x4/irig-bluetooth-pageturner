@@ -187,6 +187,33 @@ export function editSongName(song, onDone) {
 }
 export const editArtist = editSongName;
 
+// Select mode (Library and Setlists): one artist on every ticked song, picked from the list or typed; Undo (Muz, v1.63.0).
+export function setArtistMany(songs, onDone) {
+  songs = [...new Set(songs)].filter(Boolean);
+  if (!songs.length) return;
+  modal((box, close) => {
+    const cur = [...new Set(songs.map(x => x.artist || ''))];
+    let artist = cur.length === 1 ? cur[0] : '';
+    const ai = artistInput(artist, a => { artist = a; ai.input.value = a; });
+    const names = songs.slice(0, 6).map(x => x.name).join(', ') + (songs.length > 6 ? `, and ${songs.length - 6} more` : '');
+    const save = async () => {
+      const a = cleanArtist(ai.input.value);
+      const undo = songs.map(x => [x, x.artist || '']);
+      for (const x of songs) { x.artist = a; await saveSong(x); }
+      sortSongs(); close(); onDone && onDone();
+      toast(a ? `Artist “${a}” set on ${songs.length} song${songs.length === 1 ? '' : 's'}` : `Artist removed from ${songs.length} song${songs.length === 1 ? '' : 's'}`,
+        { label: 'Undo', ms: 20000, fn: async () => { for (const [x, o] of undo) { x.artist = o; await saveSong(x); } sortSongs(); onDone && onDone(); toast('Put back'); } });
+    };
+    ai.input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) save(); });
+    box.append(h('div', { class: 'modal-head' }, h('h2', null, `Set artist on ${songs.length} song${songs.length === 1 ? '' : 's'}`),
+      h('div', { class: 'snd-btns' }, h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', { class: 'btn primary', onclick: save }, 'Set artist'))),
+      h('p', { class: 'hint' }, names + '.'),
+      h('p', { class: 'hint' }, 'Start typing: tap an artist you already have so the spelling matches, or add a new one. Leave it empty to remove the artist.'),
+      ai.el);
+    setTimeout(() => { ai.input.focus(); ai.input.select(); }, 50);
+  });
+}
+
 // Rename an artist on every song; renaming to an artist you already have merges them.
 export function manageArtists(onDone) {
   modal((box, close) => {
