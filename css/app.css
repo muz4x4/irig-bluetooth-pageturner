@@ -1060,3 +1060,8 @@ body.simple .song-row .name-play { flex: 1 1 auto !important; }
 .btn.yt-clear .yt-mark-t { white-space: nowrap; }
 .btn.yt-clear .yt-mark-t { font-size: 1.15em; }
 .btn.yt-clear .yt-g-flagoff { width: 1.3em; height: 1.3em; }
+.btn.sel-icon { width: 44px; min-width: 44px; height: 44px; padding: 0 !important; display: grid; place-items: center; flex: none; border-radius: 12px; }
+.btn.sel-icon svg { width: 24px; height: 24px; }
+.sl-hintrow .btn.sel-icon { width: 40px; min-width: 40px; height: 40px; border-radius: 11px; }
+.btn.sel-icon[hidden] { display: none; }
+body.simple .search-row .sel-icon { display: none !important; }
