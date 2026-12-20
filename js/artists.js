@@ -77,7 +77,9 @@ const SMALL = new Set(['a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'a
 function artistScore(p, song) {
   const n = normA(p); if (!n) return 0;
   if (ARTIST_SET.has(n) || ALIAS[norm(p)] || Object.values(KNOWN).some(v => v[1] && normA(v[1]) === n)) return 2;
-  return state.songs.filter(o => o !== song && o.artist && normA(o.artist) === n).length >= 2 ? 1 : 0;
+  // already the artist on 2+ other songs, or the song name of 2+ other songs that have an artist (an earlier swap)
+  const others = state.songs.filter(o => o !== song);
+  return others.filter(o => o.artist && normA(o.artist) === n).length >= 2 || others.filter(o => o.artist && normA(o.name) === n).length >= 2 ? 1 : 0;
 }
 const titleScore = p => KNOWN[norm(p)] ? 2 : 0;
 // True when the first part looks like the artist and the second like the song title.
