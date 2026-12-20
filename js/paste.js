@@ -37,6 +37,8 @@ export function pasteChords(onDone, song = null, conv = null) {
     // Check view (v1.51.0): compare with the original, page by page (Make standard sheet only).
     let issues = null, ckPage = 0, editing = null, editFrom = '', autoChecked = false;
     const checkBtn = h('button', { class: 'btn ck-open', hidden: !conv, onclick: () => showCheck() }, 'Compare ›');
+    // Cancel on Make standard sheet goes back to Edit Song for the song (Muz, v1.51.0)
+    function cancel() { close(); conv && conv.onCancel && conv.onCancel(); }
     function showCheck() {
       if (!issues) return;
       if (editing && ta.value !== editFrom) editing.done = 'edited';
@@ -49,7 +51,7 @@ export function pasteChords(onDone, song = null, conv = null) {
           if (x && x.find) selectLine(x.find);
         },
         onUse: () => save(),
-        onCancel: () => close() });
+        onCancel: () => cancel() });
     }
     function selectLine(find) {
       const n = t => t.toLowerCase().replace(/\[[^\]]*\]/g, '').replace(/[^a-z0-9]+/g, '');
@@ -112,7 +114,7 @@ export function pasteChords(onDone, song = null, conv = null) {
       splitter.addEventListener('pointerup', up, { once: true }); splitter.addEventListener('pointercancel', up, { once: true });
     });
     box.append(
-      h('div', { class: 'modal-head' }, h('h2', null, conv ? 'Make standard sheet' : song ? 'Change chord text' : 'Paste chords'), h('div', { class: 'pc-headbtns' }, fileBtn, checkBtn, h('button', { class: 'btn', onclick: close }, 'Cancel'), addBtn)),
+      h('div', { class: 'modal-head' }, h('h2', null, conv ? 'Make standard sheet' : song ? 'Change chord text' : 'Paste chords'), h('div', { class: 'pc-headbtns' }, fileBtn, checkBtn, h('button', { class: 'btn', onclick: cancel }, 'Cancel'), addBtn)),
       conv ? h('p', { class: 'hint pc-conv' }, 'Read from the song’s PDF. Check the preview: fix any word or chord in the box, or move a [chord] to the right letter. Your original PDF stays on this device, and you can switch back any time (Library › ⋯).') : '',
       conv ? '' : h('div', { class: 'pc-names' }, h('label', null, h('span', { class: 'lbl' }, 'Name'), name), h('label', null, h('span', { class: 'lbl' }, 'Artist'), artist)),
       // iPad: words on the left, the sheet on the right (Muz, v1.51.0)

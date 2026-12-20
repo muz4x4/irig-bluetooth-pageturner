@@ -426,7 +426,7 @@ async function makeStandard(s, after) {
     const notes = [];
     const text = await pdfToChordText(s, notes);
     if (!text.trim()) { toast('No words or chords could be read from this PDF (it may be a scan or a picture).'); return; }
-    pasteChords(() => { render(); after && after(); }, null, { song: s, text, notes });
+    pasteChords(() => { render(); after && after(); }, null, { song: s, text, notes, onCancel: () => openSongEditor(s) });
   } catch (e) { toast('Could not read the PDF: ' + e.message); }
 }
 async function switchSheet(s, std, after) {
