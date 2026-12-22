@@ -1,4 +1,4 @@
-// build: 976e76bca521
+// build: a1cc56aa577b
 // Service worker: keeps the whole app on the device so it works with no internet on stage.
 importScripts('./sw-files.js');
 const CACHE = 'mpt-' + self.APP_FILES_VERSION;
