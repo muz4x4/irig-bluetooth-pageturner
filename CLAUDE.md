@@ -16,6 +16,7 @@ Offline sheet music app used live on stage: iPad first, iPhone for reading. Plai
 - Every bug fix or new feature that touches songs, backups, Drive, chords or the pedal gets a test. Never weaken or delete a test to make it pass: tell Muz why it fails.
 - When the backup format changes, add a new example file in `tests/fixtures/` and keep the old ones. Use made-up songs only.
 - Tests can't cover the real pedal, a real Google sign-in or iPad quirks. Say what still needs checking on Muz's iPad.
+- When `playwright` changes in `tests/package.json`, change the image version in `.github/workflows/tests.yml` to match.
 
 ## Every release
 1. Bump `APP_VERSION` in `js/app.js`.
