@@ -19,7 +19,6 @@ jobs:
     outputs:
       size: ${{ steps.pick.outputs.size }}
       files: ${{ steps.pick.outputs.files }}
-      matrix: ${{ steps.pick.outputs.matrix }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -50,7 +49,16 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false   # show every failure, not only the first
-      matrix: ${{ fromJSON(needs.files.outputs.matrix) }}
+      matrix:   # Safari is slower, so it gets more computers
+        include:
+          - { project: chrome, engine: chromium, part: 1, parts: 3 }
+          - { project: chrome, engine: chromium, part: 2, parts: 3 }
+          - { project: chrome, engine: chromium, part: 3, parts: 3 }
+          - { project: safari, engine: webkit, part: 1, parts: 5 }
+          - { project: safari, engine: webkit, part: 2, parts: 5 }
+          - { project: safari, engine: webkit, part: 3, parts: 5 }
+          - { project: safari, engine: webkit, part: 4, parts: 5 }
+          - { project: safari, engine: webkit, part: 5, parts: 5 }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -60,7 +68,12 @@ jobs:
         working-directory: tests
         run: |
           npm install --no-audit --no-fund --ignore-scripts
-          npx playwright install --with-deps ${{ matrix.engine }}
+          # A download sometimes stalls for minutes. Give up on it early and try again.
+          for try in 1 2 3; do
+            timeout --kill-after=10 100 npx playwright install --with-deps ${{ matrix.engine }} && exit 0
+            echo "Install attempt $try did not finish"; sudo pkill apt-get || true; sudo dpkg --configure -a || true
+          done
+          exit 1
       - name: Run the tests
         working-directory: tests
         env:

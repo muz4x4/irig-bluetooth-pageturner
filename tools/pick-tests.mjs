@@ -84,7 +84,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
 
   let result = { big: [everything], chosen: Object.keys(specs) };
   if (!everything) {
-    const changed = ['js/app.js', 'js/youtube.js', 'css/app.css'];   // TIMING ONLY, reverted next commit
+    const changed = ['js/app.js', 'js/youtube.js', 'css/app.css'];   // TIMING ONLY
     if (!onGitHub) changed.push(...lines(git('ls-files', '--others', '--exclude-standard')));
     const onlyVersion = file => file === 'js/app.js' || !!VERSION_LINE[file] && lines(git('diff', '-U0', ...range, '--', file))
       .filter(l => /^[+-](?!--|\+\+)/.test(l)).every(l => VERSION_LINE[file].test(l.slice(1)));
@@ -95,11 +95,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   console.log(isBig ? `BIG test: everything, because of ${result.big.join(', ')}` : `SMALL test: ${files}`);
 
   if (onGitHub) {
-    // Safari is slower, so it gets more computers. A small test that covers a lot is split like the big one.
-    const wide = result.chosen.length > Object.keys(specs).length / 2;
-    const split = (project, engine, parts) => Array.from({ length: parts }, (_, i) => ({ project, engine, part: i + 1, parts }));
-    const matrix = { include: [...split('chrome', 'chromium', wide ? 3 : 2), ...split('safari', 'webkit', wide ? 5 : 2)] };
-    appendFileSync(process.env.GITHUB_OUTPUT, `size=${isBig ? 'big' : 'small'}\nfiles=${files}\nmatrix=${JSON.stringify(matrix)}\n`);
+    appendFileSync(process.env.GITHUB_OUTPUT, `size=${isBig ? 'big' : 'small'}\nfiles=${files}\n`);
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY,
       isBig ? `**Big test**: everything, because of ${result.big.join(', ')}\n` : `**Small test**: ${result.chosen.join(', ')}\n`);
   }
