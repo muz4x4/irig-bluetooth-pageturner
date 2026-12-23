@@ -84,9 +84,9 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
 
   let result = { big: [everything], chosen: Object.keys(specs) };
   if (!everything) {
-    const changed = ['js/app.js', 'js/youtube.js', 'css/app.css'];   // TIMING ONLY
+    const changed = lines(git('diff', '--name-only', '--no-renames', ...range));
     if (!onGitHub) changed.push(...lines(git('ls-files', '--others', '--exclude-standard')));
-    const onlyVersion = file => file === 'js/app.js' || !!VERSION_LINE[file] && lines(git('diff', '-U0', ...range, '--', file))
+    const onlyVersion = file => !!VERSION_LINE[file] && lines(git('diff', '-U0', ...range, '--', file))
       .filter(l => /^[+-](?!--|\+\+)/.test(l)).every(l => VERSION_LINE[file].test(l.slice(1)));
     result = pick(changed, onlyVersion, specs);
   }
