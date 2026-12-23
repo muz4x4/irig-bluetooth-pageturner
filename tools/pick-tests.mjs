@@ -78,7 +78,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   // On a pull request GitHub checks out the change already merged into main, so its first parent is main.
   const range = onGitHub ? ['HEAD^1', 'HEAD'] : [git('merge-base', 'origin/main', 'HEAD').trim()];
   const everything = process.env.EVENT && process.env.EVENT !== 'pull_request' ? 'this is not a pull request'
-    : /big test/i.test(process.env.TITLE || '') ? 'the title asks for the big test' : '';
+    : /\[big test\]/i.test(process.env.TITLE || '') ? 'the title asks for the big test' : '';
   const specs = Object.fromEntries(readdirSync(root + 'tests').filter(f => /^[\w-]+\.spec\.js$/.test(f))
     .map(f => [f.replace('.spec.js', ''), readFileSync(root + 'tests/' + f, 'utf8')]));
 

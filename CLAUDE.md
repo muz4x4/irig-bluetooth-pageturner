@@ -9,7 +9,7 @@ Offline sheet music app used live on stage: iPad first, iPhone for reading. Plai
 - Tests: `cd tests && npm install && npx playwright install chromium webkit && npx playwright test`. They run the real app in Chrome and Safari engines, with a pretend Google Drive.
 - Small or big test: `node tools/pick-tests.mjs` says which one a change gets, and why. GitHub does the same on every pull request.
   - Small, for a minor release: the core tests (every screen opens, pedal, no internet, updates, saving, backups) plus the areas touched.
-  - Big, for a major release: every test. It is a major release when it touches anything that could lose songs, edits or backups, or stop the app opening or updating, or a file the picker does not know. Put "big test" in a pull request's title to ask for it.
+  - Big, for a major release: every test. It is a major release when it touches anything that could lose songs, edits or backups, or stop the app opening or updating, or a file the picker does not know. Put "[big test]" in a pull request's title to ask for it.
   - Before pushing, run only the tests for what you touched, in Chrome. Don't run every test locally as well: GitHub does that.
   - A new file in `js/` or a new test goes in the lists in `tools/pick-tests.mjs`. Never move a file out of the `BIG` list without asking Muz.
 - Every merge to `main` gets the big test by itself, beside publishing. If it fails, an issue opens on GitHub: fix that before the next release.
