@@ -44,7 +44,7 @@ jobs:
 
   browser:
     needs: files
-    name: ${{ matrix.project }} ${{ matrix.part }}/${{ matrix.parts }}
+    name: ${{ matrix.project }} ${{ matrix.part }}/4
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Microsoft's ready-made computer for these tests, with both browsers already on it. Downloading them
@@ -54,16 +54,9 @@ jobs:
       options: --ipc=host --init
     strategy:
       fail-fast: false   # show every failure, not only the first
-      matrix:   # Safari is slower, so it gets more computers
-        include:
-          - { project: chrome, part: 1, parts: 3 }
-          - { project: chrome, part: 2, parts: 3 }
-          - { project: chrome, part: 3, parts: 3 }
-          - { project: safari, part: 1, parts: 5 }
-          - { project: safari, part: 2, parts: 5 }
-          - { project: safari, part: 3, parts: 5 }
-          - { project: safari, part: 4, parts: 5 }
-          - { project: safari, part: 5, parts: 5 }
+      matrix:
+        project: [chrome, safari]
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v6
       - name: Install the test tools
@@ -73,7 +66,7 @@ jobs:
         working-directory: tests
         env:
           FILES: ${{ needs.files.outputs.files }}   # empty means every test
-        run: npx playwright test $FILES --pass-with-no-tests --project=${{ matrix.project }} --shard=${{ matrix.part }}/${{ matrix.parts }}
+        run: npx playwright test $FILES --pass-with-no-tests --project=${{ matrix.project }} --shard=${{ matrix.part }}/4
 
   # main only accepts a pull request when "test" is green. Keep this name.
   # always(): without it a failed part would skip this job, and GitHub counts a skipped check as a pass.
